@@ -12,7 +12,7 @@ try {
     $result_hors_ligne = mysqli_query($con, $query_hors_ligne);
     $result_maintenance = mysqli_query($con, $query_maintenance);
 } catch (Exception $e) {
-    echo "Erreur de connexion ou de requête";
+    echo "Erreur de connexion ou de requête". $e->getMessage();
     exit();
 }
 
@@ -31,7 +31,10 @@ $row_maintenance = mysqli_fetch_assoc($result_maintenance);
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
 </head>
 <body class="container">
-
+<div class="d-flex gap-3">
+    <a href="index.php">Dashboard</a>
+    <a href="creat.php">Équipements</a>
+</div>
     <section id="dashboard" class="row row-cols-2 lg:row-cols-4 g-4 text-center my-5">
         <div class="card p-4">
             Total équipements
@@ -61,6 +64,7 @@ $row_maintenance = mysqli_fetch_assoc($result_maintenance);
             </strong>
         </div>
     </section>
+
 
 </body>
 </html>
