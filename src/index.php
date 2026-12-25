@@ -56,7 +56,14 @@ $Query = "SELECT Devices.*, location.Nom AS lieu
                             <td>
                                 <div class="d-flex gap-3">   <a href="edit.php?id=<?php echo $row['id']; ?>"class="btn btn-primary">Modifier</a>
 </a>           
-                                 <button type="button" class="btn-subtle theme-danger" >Supprimer</button>
+                              <form action="delete.php" method="POST"onsubmit="return confirm('Confirmer la suppression ?')">
+                                
+                            <input type="hidden" name="id"
+                  value="<?php echo $row['id']; ?>">
+                      <button type="submit" class="btn btn-danger">
+                       Supprimer
+                      </button>
+                               </form>
                                 </div>
                             </td>
                         </tr>

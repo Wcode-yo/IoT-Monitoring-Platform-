@@ -1,12 +1,25 @@
 <?php
+require_once "connect.php";
 
- require_once "connect.php";
+if (isset($_POST["nom"], $_POST["serie"], $_POST["etat"], $_POST["location_id"])) {
 
-$query = "INSERT INTO Devices (NOM, Numero_de_serie, Etat, location_id)
+    $nom = $_POST["nom"];
+    $serie = $_POST["serie"];
+    $etat = $_POST["etat"];
+    $location = $_POST["location_id"];
+ $query = "INSERT INTO Devices (NOM, Numero_de_serie, Etat, location_id)
           VALUES (?, ?, ?, ?)";
-        
-         
-         ?>
+
+$stmt = mysqli_prepare($con, $query);
+
+mysqli_stmt_bind_param($stmt, "sssi", $nom, $serie, $etat, $location);
+
+mysqli_stmt_execute($stmt);
+ header("Location: index.php");
+  exit();
+}
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
